@@ -5,9 +5,12 @@ permalink: /
 
 <span class="eyebrow">CSS 497 Capstone · Autumn 2026</span>
 
-# Motif Models vs. DNA Language Models for Predicting Transcription Factor Binding
+# Finding the Motif Isn’t Enough
 
-<p class="lead">Proteins called transcription factors switch genes on and off by binding to short DNA "words" called motifs. My capstone reproduces part of Tang et al. (2025) and tests whether a pretrained DNA language model, HyenaDNA, predicts where these proteins bind better than a classical motif scan (PWM) and a simple convolutional neural network.</p>
+<p class="lead">Can AI predict where proteins bind to DNA better than a classic motif scan? My capstone reproduces part of Tang et al. (2025) and tests a pretrained DNA language model (HyenaDNA) and a simple convolutional neural network against the motif scan (PWM) biologists have used for decades.</p>
+
+<p>Noah Medvinsky · B.S. Applied Computing · Minor in Data Science<br>
+Expert: Prof. Wooyoung Kim · Instructor: Dr. Laurie Anderson</p>
 
 <div class="stats">
   <div class="stat"><b>10</b><span>transcription factors</span></div>
@@ -38,7 +41,7 @@ permalink: /
 </ul>
 
 <figure>
-  <img src="{{ '/assets/img/pwm-vs-cnn.png' | relative_url }}"
-       alt="Dot plot of test AUROC for 10 transcription factors. For every factor, the one-hot CNN scores higher than the PWM motif scan. The gap is small for ATF2 and CTCF, which have strong motifs, and large for BACH1, where the PWM scores below random guessing.">
-  <figcaption>The convolutional neural network beats the motif scan on all 10 transcription factors. The gap is smallest for factors with a strong, specific motif, such as CTCF and ATF2.</figcaption>
+  <img src="{{ '/assets/img/poster-draft3.png' | relative_url }}"
+       alt="My research poster for the CSS Colloquium, titled Finding the Motif Isn't Enough, on a navy background with white section cards: the paper, the story of DNA motifs, what I found, my path, how it works, the dataset, why the scan fails, limitations, future improvements, and tools.">
+  <figcaption>My poster for the CSS Colloquium (draft).</figcaption>
 </figure>
