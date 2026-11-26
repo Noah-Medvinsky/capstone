@@ -19,6 +19,8 @@ Expert: Prof. Wooyoung Kim · Instructor: Dr. Laurie Anderson</p>
   <div class="stat"><b>59</b><span>automated tests</span></div>
 </div>
 
+<div class="callout"><strong>New here?</strong> Start with the <a href="{{ '/project/' | relative_url }}">one-page project overview</a>, a short walkthrough of the question, what I built, and what I found.</div>
+
 ## Explore the portfolio
 
 <ul class="card-grid">
