@@ -27,15 +27,15 @@ permalink: /developers-perspective/next-steps/
 
 <div class="artifact">
   <figure>
-    <img src="{{ img }}poster-draft3.png" alt="Draft 3 of my research poster: title Finding the Motif Isn't Enough, with sections for the paper, the story of motifs, results, my path, how it works, the dataset, why the scan fails, limitations, future improvements, and tools.">
-    <figcaption>Poster draft 3 for the CSS Colloquium.</figcaption>
+    <img src="{{ img }}poster-draft4.png" alt="My research poster, titled Finding the Motif Isn't Enough, with sections for the problem, the story of motifs, what I found across 10 proteins, my path, how it works, the CTCF dataset, why the scan fails, why this matters, limitations, future improvements, and tools.">
+    <figcaption>My poster for the CSS Colloquium (latest draft).</figcaption>
   </figure>
   <div>
     <h3>What the limitations point to</h3>
     <ul>
       <li><strong>Run HyenaDNA on the other eight proteins</strong>, which needs only compute time; the pipeline already supports every protein.</li>
       <li><strong>Test larger DNA language models</strong> such as DNABERT-2 or the bigger HyenaDNA versions, and try fine-tuning.</li>
-      <li><strong>Combine the PWM with a CNN.</strong> A quick exploratory check suggests the motif score adds the most when training data is scarce: about +0.02 AUROC for REST and +0.014 for GABPA, the smallest datasets, and almost nothing for CTCF. Doing this properly means fitting the combination on validation predictions.</li>
+      <li><strong>Use longer DNA windows</strong> than 200 letters, since binding can depend on sequence farther away; this is also where DNA language models should help most.</li>
       <li><strong>Add a dinucleotide-frequency control</strong> to test directly whether BACH1's signal is overall composition.</li>
       <li><strong>Extend to other cell types</strong> to see whether the same pattern holds.</li>
     </ul>

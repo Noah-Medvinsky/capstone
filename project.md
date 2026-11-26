@@ -72,7 +72,7 @@ To see *where* the motif scan fails, I compared the mistakes each method makes o
 
 - **One cell type.** All the data comes from human B cells. Next: test more cell types.
 - **Short windows.** Each sequence is 200 letters. Next: try longer context, where DNA language models should help most.
-- **One motif per protein.** The scan uses a single JASPAR motif. Next: combine the motif scan with the CNN, which helped most on the smaller datasets in an early test.
+- **One motif per protein.** The scan uses a single JASPAR motif. Next: test pretrained DNA language models on all 10 proteins, alongside the CNN and the motif scan.
 
 ## Tools
 

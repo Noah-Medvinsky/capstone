@@ -43,7 +43,7 @@ Expert: Prof. Wooyoung Kim · Instructor: Dr. Laurie Anderson</p>
 </ul>
 
 <figure>
-  <img src="{{ '/assets/img/poster-draft3.png' | relative_url }}"
-       alt="My research poster for the CSS Colloquium, titled Finding the Motif Isn't Enough, on a navy background with white section cards: the paper, the story of DNA motifs, what I found, my path, how it works, the dataset, why the scan fails, limitations, future improvements, and tools.">
+  <img src="{{ '/assets/img/poster-draft4.png' | relative_url }}"
+       alt="My research poster for the CSS Colloquium, titled Finding the Motif Isn't Enough, on a navy background with white section cards: the problem, the story of DNA motifs with two real CTCF sequences, what I found across 10 proteins, my path, how it works, the CTCF dataset, why the scan fails, why this matters, limitations, future improvements, and tools.">
   <figcaption>My poster for the CSS Colloquium (draft).</figcaption>
 </figure>
