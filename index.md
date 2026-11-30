@@ -7,15 +7,15 @@ permalink: /
 
 # Finding the Motif Isn’t Enough
 
-<p class="lead">Can AI predict where proteins bind to DNA better than a classic motif scan? My capstone reproduces part of Tang et al. (2025) and tests a pretrained DNA language model (HyenaDNA) and a simple convolutional neural network against the motif scan (PWM) biologists have used for decades.</p>
+<p class="lead">Can deep learning predict where proteins bind to DNA better than a classic motif scan? My capstone reproduces part of Tang et al. (2025) and tests their one-hot convolutional neural network (CNN) against the motif scan (PWM) biologists have used for decades.</p>
 
 <p>Noah Medvinsky · B.S. Applied Computing · Minor in Data Science<br>
 Expert: Prof. Wooyoung Kim · Instructor: Dr. Laurie Anderson</p>
 
 <div class="stats">
   <div class="stat"><b>10</b><span>transcription factors</span></div>
-  <div class="stat"><b>3</b><span>methods compared</span></div>
-  <div class="stat"><b>60</b><span>model training runs</span></div>
+  <div class="stat"><b>2</b><span>methods compared</span></div>
+  <div class="stat"><b>50</b><span>model training runs</span></div>
   <div class="stat"><b>59</b><span>automated tests</span></div>
 </div>
 

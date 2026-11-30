@@ -56,12 +56,12 @@ AUROC measures how often a randomly chosen bound sequence gets a higher score th
 
 <div class="artifact wide">
   <figure>
-    <img src="{{ img }}ci-ctcf-bach1.png" alt="Two panels of test AUROC with 95% confidence intervals. CTCF: one-hot CNN 0.989, HyenaDNA CNN 0.984, PWM 0.943, HyenaDNA logistic regression 0.783. BACH1: one-hot CNN 0.808, HyenaDNA CNN 0.795, logistic regression 0.798, PWM 0.415.">
+    <img src="{{ img }}ci-pwm-cnn.png" alt="Two panels of test AUROC with 95% confidence intervals. CTCF: one-hot CNN 0.989, PWM 0.943. BACH1: one-hot CNN 0.808, PWM 0.415, below the coin-flip line at 0.5. The intervals are too narrow to overlap.">
   </figure>
   <div>
     <span class="when">Week 5</span>
     <h3>Paired bootstrap on the test set</h3>
-    <p>I resampled the test set 1,000 times and re-scored every method on each identical resample, which turns each difference into a 95% confidence interval. Pairing matters: because the methods are compared on the same resampled sequences, the intervals are much tighter than comparing two independent estimates.</p>
+    <p>I resampled the test set 1,000 times and re-scored both methods on each identical resample, which turns each difference into a 95% confidence interval. Pairing matters: because the methods are compared on the same resampled sequences, the intervals are much tighter than comparing two independent estimates.</p>
   </div>
 </div>
 
@@ -69,11 +69,9 @@ AUROC measures how often a randomly chosen bound sequence gets a higher score th
 <table>
   <thead><tr><th>Difference in AUROC</th><th class="r">CTCF</th><th class="r">BACH1</th></tr></thead>
   <tbody>
-    <tr><td>One-hot CNN − HyenaDNA CNN</td><td class="r">+0.005 (0.004 to 0.006)</td><td class="r">+0.012 (0.009 to 0.016)</td></tr>
-    <tr><td>HyenaDNA CNN − PWM</td><td class="r">+0.041 (0.038 to 0.044)</td><td class="r">+0.380</td></tr>
-    <tr><td>HyenaDNA logistic regression − HyenaDNA CNN</td><td class="r">−0.201</td><td class="r">+0.003 (−0.002 to 0.006): a tie</td></tr>
+    <tr><td>One-hot CNN − PWM</td><td class="r">+0.046 (0.043 to 0.049)</td><td class="r">+0.393 (0.377 to 0.408)</td></tr>
   </tbody>
 </table>
 </div>
 
-<div class="callout"><strong>What it means.</strong> The pretrained HyenaDNA model never beats the plain one-hot CNN, and the gap is statistically real even when it is only 0.005. That matches the paper's main conclusion. The logistic-regression row is the interesting one: averaging the embeddings fails badly on CTCF, where the signal is a precise motif that averaging blurs, but ties the CNN on BACH1, where the signal turns out to be overall sequence composition.</div>
+<div class="callout"><strong>What it means.</strong> Neither interval comes close to zero, so the CNN's lead is real on both proteins. It is small but certain on CTCF, where the motif scan is already strong, and enormous on BACH1, where the motif scan does worse than guessing.</div>

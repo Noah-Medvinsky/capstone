@@ -17,14 +17,12 @@ permalink: /annotated-bibliography/
   <li>Majdandzic, A., Rajesh, C., &amp; Koo, P. K. (2023). Correcting gradient-based interpretations of deep neural networks for genomics. <em>Genome Biology, 24</em>, 109. https://doi.org/10.1186/s13059-023-02956-3</li>
 </ul>
 
-## DNA Language Models
+## The Paper and Related Benchmarks
 
-<p class="annotation">This cluster is where the project started. In week 2 I surveyed pretrained DNA models (DNABERT, DNABERT-2, and the models on Hugging Face) and compared candidate papers before choosing Tang et al. (2025) as the study to reproduce. The HyenaDNA paper and model card told me how the model reads single letters and how large its embeddings are, which is what made it possible to run on a laptop.</p>
+<p class="annotation">This cluster is where the project started. In week 2 I surveyed recent deep learning benchmarks for DNA (DNABERT, DNABERT-2, and DART-Eval) and compared candidate papers before choosing Tang et al. (2025) as the study to reproduce. Its one-hot CNN, public data, and code made it possible to rebuild the experiment exactly and then add the motif-scan comparison it was missing.</p>
 
 <ul class="bib">
   <li>Ji, Y., Zhou, Z., Liu, H., &amp; Davuluri, R. V. (2021). DNABERT: Pre-trained bidirectional encoder representations from transformers model for DNA-language in genome. <em>Bioinformatics, 37</em>(15), 2112–2120. https://doi.org/10.1093/bioinformatics/btab083</li>
-  <li>LongSafari. (2023). <em>hyenadna-tiny-1k-seqlen-d256</em> [Pretrained model]. Hugging Face. https://huggingface.co/LongSafari/hyenadna-tiny-1k-seqlen-d256</li>
-  <li>Nguyen, E., Poli, M., Faizi, M., Thomas, A., Birch-Sykes, C., Wornow, M., Patel, A., Rabideau, C., Massaroli, S., Bengio, Y., Ermon, S., Baccus, S. A., &amp; Ré, C. (2023). HyenaDNA: Long-range genomic sequence modeling at single nucleotide resolution. <em>Advances in Neural Information Processing Systems, 36</em>.</li>
   <li>Patel, A., Singhal, A., Wang, A., Pampari, A., Kasowski, M., &amp; Kundaje, A. (2024). DART-Eval: A comprehensive DNA language model evaluation benchmark on regulatory DNA. <em>Advances in Neural Information Processing Systems, 37</em>.</li>
   <li>Tang, Z., Somia, N., Yu, Y., &amp; Koo, P. K. (2025). Evaluating the representational power of pre-trained DNA language models for regulatory genomics. <em>Genome Biology, 26</em>, 203. https://doi.org/10.1186/s13059-025-03674-8</li>
   <li>Zhou, Z., Ji, Y., Li, W., Dutta, P., Davuluri, R., &amp; Liu, H. (2024). DNABERT-2: Efficient foundation model and benchmark for multi-species genome. <em>International Conference on Learning Representations</em>.</li>
@@ -32,7 +30,7 @@ permalink: /annotated-bibliography/
 
 ## Model Evaluation and Statistics
 
-<p class="annotation">My design specification promised confidence intervals "so that small differences are not over-interpreted," and I had to learn how to deliver that. These sources explain what AUROC actually measures, when precision-recall curves are more informative, and how bootstrap resampling turns a single test set into an interval. They are the reason my one-hot vs. HyenaDNA gap of 0.005 counts as a real result rather than noise.</p>
+<p class="annotation">My design specification promised confidence intervals "so that small differences are not over-interpreted," and I had to learn how to deliver that. These sources explain what AUROC actually measures, when precision-recall curves are more informative, and how bootstrap resampling turns a single test set into an interval. They are the reason I can say the CNN’s 0.046 lead over the motif scan on CTCF is a real result rather than noise.</p>
 
 <ul class="bib">
   <li>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall.</li>
@@ -42,15 +40,13 @@ permalink: /annotated-bibliography/
 
 ## Software Tools and Libraries
 
-<p class="annotation">Most of my learning by doing happened here. I already knew Python, pandas, and NumPy; I learned Biopython's motifs module to build the PWMs, Hugging Face Transformers and PyTorch to run HyenaDNA, and enough about TensorFlow versions to get the authors' Keras 2 code running on current Python with tf_keras. The authors' GitHub repository and Zenodo archive were the reference I checked my code against at every step.</p>
+<p class="annotation">Most of my learning by doing happened here. I already knew Python, pandas, and NumPy; I learned Biopython's motifs module to build the PWMs, and enough about TensorFlow versions to get the authors' Keras 2 code running on current Python with tf_keras. The authors' GitHub repository and Zenodo archive were the reference I checked my code against at every step.</p>
 
 <ul class="bib">
   <li>Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S., Irving, G., Isard, M., Kudlur, M., Levenberg, J., Monga, R., Moore, S., Murray, D. G., Steiner, B., Tucker, P., Vasudevan, V., Warden, P., … Zheng, X. (2016). TensorFlow: A system for large-scale machine learning. In <em>12th USENIX Symposium on Operating Systems Design and Implementation</em> (pp. 265–283).</li>
   <li>Cock, P. J. A., Antao, T., Chang, J. T., Chapman, B. A., Cox, C. J., Dalke, A., Friedberg, I., Hamelryck, T., Kauff, F., Wilczynski, B., &amp; de Hoon, M. J. L. (2009). Biopython: Freely available Python tools for computational molecular biology and bioinformatics. <em>Bioinformatics, 25</em>(11), 1422–1423. https://doi.org/10.1093/bioinformatics/btp163</li>
-  <li>Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. <em>Advances in Neural Information Processing Systems, 32</em>.</li>
   <li>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830.</li>
   <li>Tang, Z., Somia, N., Yu, Y., &amp; Koo, P. K. (2023). <em>Data for: Evaluating the representational power of pre-trained DNA language models for regulatory genomics</em> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.8279715</li>
-  <li>Wolf, T., Debut, L., Sanh, V., Chaumond, J., Delangue, C., Moi, A., Cistac, P., Rault, T., Louf, R., Funtowicz, M., Davison, J., Shleifer, S., von Platen, P., Ma, C., Jernite, Y., Plu, J., Xu, C., Le Scao, T., Gugger, S., … Rush, A. M. (2020). Transformers: State-of-the-art natural language processing. In <em>Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations</em> (pp. 38–45).</li>
 </ul>
 
 ## Transcription Factor Binding and Motifs

@@ -29,7 +29,7 @@ permalink: /developers-perspective/testing/
   <tbody>
     <tr><td><code>test_data.py</code></td><td class="r">21</td><td>Wrong counts, unbalanced labels, sequences that aren't 200 letters of A/C/G/T, and leakage between training and test, including reverse complements, for all 10 proteins</td></tr>
     <tr><td><code>test_pwm.py</code></td><td class="r">20</td><td>A scorer that misses a planted motif, scores the two strands differently, or silently accepts bad input</td></tr>
-    <tr><td><code>test_hyena.py</code></td><td class="r">6</td><td>Embeddings with the wrong shape, or that change between runs or between batched and single-sequence extraction</td></tr>
+    <tr><td><code>test_hyena.py</code></td><td class="r">6</td><td>Pretrained-embedding extraction from the paper's code: wrong shapes, or results that change between runs</td></tr>
     <tr><td><code>test_metrics.py</code></td><td class="r">5</td><td>Metric code that disagrees with small hand-calculated examples</td></tr>
     <tr><td><code>test_compare.py</code></td><td class="r">4</td><td>A bootstrap that doesn't pair methods on the same resamples or mishandles multiple runs</td></tr>
     <tr><td><code>test_models.py</code></td><td class="r">3</td><td>A CNN that differs from the authors' network</td></tr>
@@ -65,8 +65,8 @@ def test_unknown_base_raises(ctcf):
 
 ## Reproducibility
 
-- **Pinned environment:** every package version is fixed in `requirements.txt`, including the CPU build of PyTorch.
+- **Pinned environment:** every package version is fixed in `requirements.txt`.
 - **Fixed random seeds:** each training run records its seed, so any single run can be repeated.
 - **Every prediction saved:** each method writes one prediction per test sequence, so the confidence intervals and error analysis can be recomputed without retraining.
-- **No GPU required:** the full pipeline, including HyenaDNA, runs on a laptop CPU.
+- **No GPU required:** the full pipeline runs on a laptop CPU.
 - **Step-by-step README:** the repository walks through downloading the data, running each method, and regenerating every table and figure.

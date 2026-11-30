@@ -1,7 +1,7 @@
 title: Noah Medvinsky · Capstone Portfolio
 description: >-
-  CSS 497 capstone portfolio: comparing a classical motif model (PWM) with a
-  pretrained DNA language model (HyenaDNA) for predicting transcription factor binding.
+  CSS 497 capstone portfolio: comparing a classical motif scan (PWM) with a
+  one-hot convolutional neural network (CNN) for predicting transcription factor binding.
 url: https://noah-medvinsky.github.io
 baseurl: /capstone
 repo_url: https://github.com/Noah-Medvinsky/ctcf-pwm-vs-hyenadna

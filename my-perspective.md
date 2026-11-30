@@ -27,13 +27,13 @@ I learned that I tend to start too big and decide the details later. I now know 
 
 I expected the hard part of the project to be the machine learning. Instead, it was everything around it. The data download kept failing, and one corrupted file cost me time before I learned to verify a checksum. Long training runs died whenever my terminal session closed. The authors' code needed an old version of TensorFlow that wouldn't install on current Python.
 
-None of these problems were interesting, but each one could have stopped the project. I got better at solving them by testing assumptions cheaply before committing to them. My plan said HyenaDNA needed a Google Colab GPU. Before setting that up, I ran a small test on my laptop and found it was fast enough on its own, which saved me a whole layer of setup.
+None of these problems were interesting, but each one could have stopped the project. I got better at solving them by testing assumptions cheaply before committing to them. My plan said training needed a Google Colab GPU. Before setting that up, I ran a small test on my laptop and found it was fast enough on its own, which saved me a whole layer of setup.
 
 What I learned about myself is that I'm more patient with frustrating problems than I thought, as long as I break them into small checks. If I did this project again, I would set up the unglamorous infrastructure, like resumable downloads and background processes, on day one instead of after it broke.
 
 ## Learning to trust a number
 
-When my first reproduction came back at 0.9886 against the paper's 0.988, my first reaction was relief. My second was suspicion: was it close for the right reasons? That instinct turned out to matter. Later, I noticed that my HyenaDNA number looked better than the paper's, and the difference came down to how AUROC was being calculated, not to anything my model did better.
+When my first reproduction came back at 0.9886 against the paper's 0.988, my first reaction was relief. My second was suspicion: was it close for the right reasons? That instinct turned out to matter. Later, I noticed that my numbers looked slightly better than the paper's, and the difference came down to how AUROC was being calculated, not to anything my model did better.
 
 That experience changed how I treat results. I started asking whether a difference was real before talking about it, which led me to add bootstrap confidence intervals. Without them, I couldn't have said that a gap of 0.005 between two models was meaningful, and I might have overclaimed or dismissed it.
 

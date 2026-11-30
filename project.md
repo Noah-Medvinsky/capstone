@@ -41,11 +41,11 @@ But a motif is only a candidate site. Plenty of DNA contains the word without th
 
 I rebuilt the transcription-factor-binding task from Tang et al. (2025), *Genome Biology*, “Evaluating the representational power of pre-trained DNA language models for regulatory genomics.” I used the same ChIP-seq data from human B cells (GM12878): 87,262 CTCF sequences, half binding and half not, split into training, tuning, and test sets that never overlap.
 
-I trained the paper’s one-hot CNN five times, plus a version built on the pretrained DNA language model HyenaDNA. Both landed on the published numbers.
+I trained the paper’s one-hot CNN five times. Every run landed on the published number.
 
 <figure>
   <img src="{{ '/assets/img/reproduction-ctcf.png' | relative_url }}" alt="Five training runs of the one-hot CNN on the CTCF test set, all between 0.987 and 0.989 AUROC, with a mean of 0.9886 just above the published 0.988.">
-  <figcaption>One-hot CNN on CTCF: my mean AUROC is 0.9886 vs. 0.988 published. HyenaDNA + CNN: 0.981 vs. 0.981.</figcaption>
+  <figcaption>One-hot CNN on CTCF: my mean AUROC is 0.9886 vs. 0.988 published.</figcaption>
 </figure>
 
 ## Step 2: My addition, testing against the motif scan
@@ -71,12 +71,12 @@ To see *where* the motif scan fails, I compared the mistakes each method makes o
 ## Limitations and next steps
 
 - **One cell type.** All the data comes from human B cells. Next: test more cell types.
-- **Short windows.** Each sequence is 200 letters. Next: try longer context, where DNA language models should help most.
-- **One motif per protein.** The scan uses a single JASPAR motif. Next: test pretrained DNA language models on all 10 proteins, alongside the CNN and the motif scan.
+- **Short windows.** Each sequence is 200 letters. Next: try longer DNA context around each site.
+- **One motif per protein.** The scan uses a single JASPAR motif. Next: interpret what the CNN learned beyond the motif, and test more proteins and cell types.
 
 ## Tools
 
-Python · TensorFlow / Keras · PyTorch · Hugging Face · scikit-learn · NumPy · pandas · Jupyter · pytest · GitHub
+Python · TensorFlow / Keras · scikit-learn · NumPy · pandas · Jupyter · pytest · GitHub
 
 ## Go deeper
 

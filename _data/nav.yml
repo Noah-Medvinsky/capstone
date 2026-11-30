@@ -14,15 +14,15 @@
     - title: The Motif Baseline (PWM)
       url: /developers-perspective/pwm-baseline/
       blurb: Scoring sequences against known JASPAR motifs, the classical approach.
-    - title: The Deep Learning Models
+    - title: The Deep Learning Model
       url: /developers-perspective/models/
-      blurb: The one-hot CNN, the pretrained HyenaDNA model, and how both feed the same network.
+      blurb: The one-hot CNN from the paper: how it reads DNA, its network, and how it was trained.
     - title: Reproducing the Paper
       url: /developers-perspective/reproduction/
       blurb: Matching Tang et al. (2025), and what it took to get within 0.005 of their results.
     - title: Comparing the Methods
       url: /developers-perspective/comparison/
-      blurb: Ten transcription factors, three methods, and bootstrap confidence intervals.
+      blurb: Ten transcription factors, two methods, and bootstrap confidence intervals.
     - title: Error Analysis
       url: /developers-perspective/error-analysis/
       blurb: Where each method fails, and why a motif alone is not enough.

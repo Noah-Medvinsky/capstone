@@ -7,20 +7,18 @@ permalink: /developers-perspective/next-steps/
 
 # Next Steps
 
-<p class="theme-intro">The project answered its question: a motif scan finds the motif, but finding the motif isn't enough to predict binding, and a large pretrained DNA language model doesn't beat a small CNN trained from scratch. This last theme summarizes the conclusions, states the limitations honestly, and lays out the improvements those limitations point to.</p>
+<p class="theme-intro">The project answered its question: a motif scan finds the motif, but finding the motif isn't enough to predict binding, and a small CNN that reads the whole sequence does better on every protein tested. This last theme summarizes the conclusions, states the limitations honestly, and lays out the improvements those limitations point to.</p>
 
 ## Conclusions
 
 - **Reproduction:** every result I re-ran falls within 0.005 of Tang et al. (2025), so the comparisons rest on a verified pipeline.
-- **PWM vs. deep models:** the one-hot CNN beats the PWM on all 10 proteins. The gap is small for proteins with strong, specific motifs (CTCF, ATF2) and large for proteins with weak or shared motifs, where the PWM can fall below random guessing (BACH1).
-- **Why the PWM fails:** on CTCF, most of its errors are unbound sequences that contain a strong motif. The deep models reject them using the surrounding sequence.
-- **Pretraining:** HyenaDNA never beats the plain one-hot CNN, on either protein, and the difference is statistically real.
+- **PWM vs. CNN:** the one-hot CNN beats the PWM on all 10 proteins. The gap is small for proteins with strong, specific motifs (CTCF, ATF2) and large for proteins with weak or shared motifs, where the PWM can fall below random guessing (BACH1).
+- **Why the PWM fails:** on CTCF, most of its errors are unbound sequences that contain a strong motif. The CNN rejects them using the surrounding sequence.
 
 ## Limitations
 
-- **HyenaDNA ran on 2 of the 10 proteins** (CTCF and BACH1). The one-hot CNN and PWM cover all 10.
 - **One cell type.** All data comes from GM12878; binding differs between cell types.
-- **One small language model.** HyenaDNA-tiny is the smallest version, used without fine-tuning. Larger models, or fine-tuning, might do better.
+- **One motif per protein.** The scan uses a single JASPAR motif for each protein; proteins with several known motifs may be underserved.
 - **Fixed 200-letter windows.** Binding can depend on DNA farther away than 100 letters on either side.
 
 ## Future improvements
@@ -33,9 +31,8 @@ permalink: /developers-perspective/next-steps/
   <div>
     <h3>What the limitations point to</h3>
     <ul>
-      <li><strong>Run HyenaDNA on the other eight proteins</strong>, which needs only compute time; the pipeline already supports every protein.</li>
-      <li><strong>Test larger DNA language models</strong> such as DNABERT-2 or the bigger HyenaDNA versions, and try fine-tuning.</li>
-      <li><strong>Use longer DNA windows</strong> than 200 letters, since binding can depend on sequence farther away; this is also where DNA language models should help most.</li>
+      <li><strong>Use longer DNA windows</strong> than 200 letters, since binding can depend on sequence farther away.</li>
+      <li><strong>Interpret the CNN</strong> to see which surrounding sequence lets it reject the motif matches the protein ignores.</li>
       <li><strong>Add a dinucleotide-frequency control</strong> to test directly whether BACH1's signal is overall composition.</li>
       <li><strong>Extend to other cell types</strong> to see whether the same pattern holds.</li>
     </ul>
@@ -44,4 +41,4 @@ permalink: /developers-perspective/next-steps/
 
 ## After the quarter
 
-The code, results, and figures stay public in the [project repository]({{ site.repo_url }}), so anyone can rerun the experiment from the setup instructions. I plan to use the project as a portfolio piece for bioinformatics graduate programs, and running HyenaDNA on the remaining proteins is the first extension I would make.
+The code, results, and figures stay public in the [project repository]({{ site.repo_url }}), so anyone can rerun the experiment from the setup instructions. I plan to use the project as a portfolio piece for bioinformatics graduate programs, and interpreting what the CNN learned is the first extension I would make.

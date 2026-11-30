@@ -7,15 +7,14 @@ permalink: /users-perspective/
 
 # User’s Perspective
 
-<p class="lead">You want to know where a protein binds in the genome, and whether a large pretrained AI model is worth the extra cost compared with the tools biologists have used for decades. This project gives you a side-by-side answer you can check for yourself.</p>
+<p class="lead">You want to know where a protein binds in the genome, and whether deep learning is worth the extra effort compared with the motif scan biologists have used for decades. This project gives you a side-by-side answer you can check for yourself.</p>
 
 ## What it is
 
-As a bioinformatics researcher or student, you get a reproducible, side-by-side test of three ways to predict where transcription factors bind to DNA:
+As a bioinformatics researcher or student, you get a reproducible, side-by-side test of two ways to predict where transcription factors bind to DNA:
 
 - a **motif scan (PWM)**, the classical method that checks whether a sequence spells the protein's known binding "word"
 - a **one-hot CNN**, a small neural network that learns patterns directly from the DNA letters
-- **HyenaDNA + CNN**, the same network fed by a large DNA language model pretrained on the whole human genome
 
 The experiment rebuilds the binding-site task from Tang et al. (2025, *Genome Biology*) using the authors' public ChIP-seq data for 10 transcription factors in human GM12878 cells, and matches their published results within 0.005. On top of that reproduction, it adds the motif scan, which the original study never compared against.
 
@@ -26,8 +25,8 @@ The experiment rebuilds the binding-site task from Tang et al. (2025, *Genome Bi
     <img src="{{ img }}results-two-methods.png" alt="Bar chart of test AUROC for CTCF and BACH1. CTCF: PWM 0.94, one-hot CNN 0.99. BACH1: PWM 0.42, below the coin-flip line, and one-hot CNN 0.81.">
   </figure>
   <div>
-    <p>DNA language models are expensive to run, and the motif scan is free, fast, and easy to explain. Before you add a large model to your own pipeline, you need to know when it actually helps.</p>
-    <p>This project shows you where the line falls. For a protein with a strong, specific motif like CTCF, the motif scan comes close. For a protein with a weak or shared motif like BACH1, it does worse than a coin flip. And in both cases, the pretrained language model doesn't beat a small CNN trained from scratch.</p>
+    <p>Deep learning takes data and computing time, and the motif scan is free, fast, and easy to explain. Before you add a neural network to your own pipeline, you need to know when it actually helps.</p>
+    <p>This project shows you where the line falls. For a protein with a strong, specific motif like CTCF, the motif scan comes close. For a protein with a weak or shared motif like BACH1, it does worse than a coin flip. In both cases, the CNN does better.</p>
   </div>
 </div>
 

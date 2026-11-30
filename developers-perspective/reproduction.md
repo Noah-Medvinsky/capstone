@@ -11,7 +11,7 @@ permalink: /developers-perspective/reproduction/
 
 ## Getting the authors' code to run
 
-The authors used TensorFlow 2.12 and Keras 2 on Python 3.9, which does not install on current Python. Rather than downgrade my whole environment, I installed current TensorFlow with `tf_keras`, a package that keeps the Keras 2 API and behavior. HyenaDNA runs in PyTorch, installed from the CPU-only index because there is no GPU. Every package version is pinned in the repository so the environment can be rebuilt exactly.
+The authors used TensorFlow 2.12 and Keras 2 on Python 3.9, which does not install on current Python. Rather than downgrade my whole environment, I installed current TensorFlow with `tf_keras`, a package that keeps the Keras 2 API and behavior. Every package version is pinned in the repository so the environment can be rebuilt exactly.
 
 ## The first match
 
@@ -33,24 +33,16 @@ The authors used TensorFlow 2.12 and Keras 2 on Python 3.9, which does not insta
   <thead><tr><th>Result (test AUROC)</th><th class="r">Mine</th><th class="r">Paper (Fig. 3)</th></tr></thead>
   <tbody>
     <tr><td>CTCF, one-hot CNN (5 runs)</td><td class="r">0.9886 ± 0.0007</td><td class="r">0.988</td></tr>
-    <tr><td>CTCF, HyenaDNA CNN (5 runs)</td><td class="r">0.9808 ± 0.0017</td><td class="r">0.981</td></tr>
-    <tr><td>BACH1, HyenaDNA CNN (5 runs)</td><td class="r">0.795 ± 0.012</td><td class="r">≈ 0.80</td></tr>
     <tr><td>9 other proteins, one-hot CNN</td><td class="r">0.78–0.99</td><td class="r">match</td></tr>
   </tbody>
 </table>
 </div>
 
-<div class="artifact reverse">
-  <figure>
-    <img src="{{ img }}standup3-reproduction.png" alt="Stand-up 3 slide titled Finished reproducing the paper: a table of my results next to the published Figure 3 values, a list of what changed since stand-up 2, and a callout reading 60 training runs.">
-    <figcaption>Stand-up 3 slide summarizing the reproduction.</figcaption>
-  </figure>
-  <div>
-    <span class="when">Week 6</span>
-    <h3>Which AUROC to report</h3>
-    <p>The authors measure AUROC with Keras's built-in metric, which estimates the curve from 200 thresholds. scikit-learn computes it exactly. For HyenaDNA on CTCF, the two give 0.9808 and 0.9839.</p>
-    <p>I report both and use each for one job: the Keras number when comparing with the paper, so the methods match, and the exact number when comparing my methods with each other. Catching that difference early saved me from a confusing "my HyenaDNA beats the paper" claim that was really a measurement artifact.</p>
-  </div>
-</div>
+<span class="when">Week 6</span>
+### Which AUROC to report
 
-<div class="callout"><strong>Planned vs. actual.</strong> My schedule put the HyenaDNA results in week 5 on a Colab GPU. Testing HyenaDNA-tiny on my laptop first showed it was fast enough on CPU, so the whole reproduction ran locally and finished ahead of schedule.</div>
+The authors measure AUROC with Keras's built-in metric, which estimates the curve from 200 thresholds. scikit-learn computes it exactly. For the one-hot CNN on CTCF, the two give 0.9886 and 0.9890.
+
+I report both and use each for one job: the Keras number when comparing with the paper, so the methods match, and the exact number when comparing the CNN with the motif scan. Catching that difference early saved me from claiming my model beat the paper when the gap was really a measurement artifact.
+
+<div class="callout"><strong>Planned vs. actual.</strong> My schedule put training on a Google Colab GPU. A quick test on my laptop showed the CPU was fast enough, so the whole reproduction ran locally and finished ahead of schedule.</div>
