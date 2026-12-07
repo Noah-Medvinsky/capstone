@@ -49,6 +49,6 @@ def chip_cnn(input_shape=(200, 4), output_shape=1):
 
 ## Training
 
-Training follows the authors' settings exactly: Adam (learning rate 0.001), binary cross-entropy, batch size 256, and early stopping on validation loss. The CNN trains five times per protein with different random seeds, so results are reported as a mean with its spread rather than one lucky run. Across 10 proteins that came to 50 training runs and about 18 hours of computing on my laptop.
+Training follows the authors' settings exactly: Adam (learning rate 0.001), binary cross-entropy, batch size 256, and early stopping on validation loss. The CNN trains five times per protein with different random seeds, so results are reported as a mean with its spread rather than one lucky run. Across 10 proteins that came to 50 training runs and about 5 hours of training on my laptop CPU; a typical run took about 5 minutes. (Two runs recorded much longer times because the laptop went to sleep mid-run, so I report the real training time, not the raw total.)
 
 <div class="callout"><strong>Infrastructure lesson.</strong> Long runs died when my terminal session closed. Starting them as separate background processes, with each run saving its own results file, fixed it and meant a crash never cost more than one run.</div>
