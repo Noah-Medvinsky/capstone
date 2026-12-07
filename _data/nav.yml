@@ -16,7 +16,7 @@
       blurb: Scoring sequences against known JASPAR motifs, the classical approach.
     - title: The Deep Learning Model
       url: /developers-perspective/models/
-      blurb: The one-hot CNN from the paper: how it reads DNA, its network, and how it was trained.
+      blurb: "The one-hot CNN from the paper: how it reads DNA, its network, and how it was trained."
     - title: Reproducing the Paper
       url: /developers-perspective/reproduction/
       blurb: Matching Tang et al. (2025), and what it took to get within 0.005 of their results.
