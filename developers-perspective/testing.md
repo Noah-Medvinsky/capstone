@@ -14,7 +14,7 @@ permalink: /developers-perspective/testing/
 <div class="artifact">
   <figure>
     <img src="{{ img }}tests-week4.png" alt="Terminal output of pytest in week 4: test_data.py 21 passed, test_hyena.py 6 passed, test_metrics.py 5 passed, test_models.py 3 passed, test_pwm.py 20 passed; 55 passed in 268.79 seconds.">
-    <figcaption>Week 4: 55 tests. Four comparison tests were added in week 5.</figcaption>
+    <figcaption>Week 4 version: 55 tests. I added four comparison tests in week 5.</figcaption>
   </figure>
   <div>
     <span class="when">Week 4 → Week 5</span>

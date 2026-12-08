@@ -7,11 +7,11 @@ permalink: /users-perspective/
 
 # User’s Perspective
 
-<p class="lead">You want to know where a protein binds in the genome, and whether deep learning is worth the extra effort compared with the motif scan biologists have used for decades. This project gives you a side-by-side answer you can check for yourself.</p>
+<p class="lead">As a bioinformatics researcher or student, you may want to know where a protein binds in the genome, and whether deep learning is worth the extra effort compared with the motif scan biologists have used for decades. This project gives you a side-by-side answer you can check for yourself.</p>
 
 ## What it is
 
-As a bioinformatics researcher or student, you get a reproducible, side-by-side test of two ways to predict where transcription factors bind to DNA:
+With *Finding the Motif Isn’t Enough*, you get a reproducible, side-by-side test of two ways to predict where transcription factors bind to DNA:
 
 - a **motif scan (PWM)**, the classical method that checks whether a sequence spells the protein's known binding "word"
 - a **one-hot CNN**, a small neural network that learns patterns directly from the DNA letters

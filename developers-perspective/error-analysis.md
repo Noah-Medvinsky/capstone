@@ -38,7 +38,7 @@ Each CTCF test sequence gets a yes/no call from the PWM (its validation-set cuto
   </figure>
 </div>
 
-My first version was a scatter plot of all 17,453 sequences. It is accurate, and the cluster in the lower right (strong motif, but the CNN says no) is the whole story, but it takes a minute of explaining before anyone sees it. Rebuilding it as a bar chart of the mistakes only one method makes tells the same story at a glance: 1,773 against 377, almost five times fewer. Feedback at stand-up 3 confirmed that bar charts were the easiest to read, so the poster uses this version.
+My first version was a scatter plot of all 17,453 sequences. It is accurate, and the cluster in the lower right (strong motif, but the CNN says no) is the whole story, but it takes a minute of explaining before anyone sees it. Rebuilding it as a bar chart of the mistakes only one method makes tells the same story at a glance: 1,773 against 377, almost five times fewer. Feedback at my week 6 stand-up meeting confirmed that bar charts were the easiest to read, so the poster uses this version.
 
 ## Same motif, different answer
 

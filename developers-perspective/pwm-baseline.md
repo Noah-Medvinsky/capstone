@@ -7,7 +7,7 @@ permalink: /developers-perspective/pwm-baseline/
 
 # The Motif Baseline (PWM)
 
-<p class="theme-intro">A position weight matrix (PWM) is how biologists have described binding motifs for decades: for each position in the motif, how strongly each of A, C, G, and T is preferred. Scanning a sequence with a PWM answers one question: does this DNA spell the motif? Tang et al. compare their DNA language models only against other machine-learning models. Adding the PWM is my extension, because if a deep model can't beat the standard tool, it isn't worth its cost.</p>
+<p class="theme-intro">A position weight matrix (PWM) is how biologists have described binding motifs for decades: for each position in the motif, how strongly each of A, C, G, and T is preferred. Scanning a sequence with a PWM answers one question: does this DNA spell the motif? Tang et al. compared their DNA language models only against other machine-learning models. Adding the PWM is my extension, because if a deep model can't beat the standard tool, it isn't worth its cost.</p>
 
 ## From motif counts to a scoring matrix
 

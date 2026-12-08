@@ -38,7 +38,7 @@ permalink: /developers-perspective/problem-and-data/
       <li><strong>Bound (positive):</strong> the sequence sits under a ChIP-seq peak, so the protein was physically found there.</li>
       <li><strong>Not bound (negative):</strong> the sequence is open, accessible DNA (a DNase I hypersensitive site) with no ChIP-seq peak for that protein.</li>
     </ul>
-    <p>Every dataset is exactly half bound and half not bound. Because the negatives are open DNA rather than random DNA, the task is harder than it sounds: both groups look like places where a protein <em>could</em> bind.</p>
+    <p>Every dataset is exactly half bound and half not bound. The negatives are open DNA, not random DNA, so both groups look like places where a protein <em>could</em> bind: both are accessible to proteins, and many negatives contain motif-like words. A method can’t just separate active DNA from background; it has to tell which open regions this particular protein actually uses.</p>
   </div>
 </div>
 

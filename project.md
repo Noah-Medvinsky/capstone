@@ -10,7 +10,7 @@ description: A one-page walkthrough of my capstone. I reproduced a 2025 Genome B
 
 <p class="lead">A one-page walkthrough of my capstone. I worked with a bioinformatics professor to reproduce a recent research paper on predicting where proteins bind to DNA. Then I added my own test: does deep learning actually beat the decades-old motif scan that biologists still use?</p>
 
-<p>Noah Medvinsky · B.S. Applied Computing, Minor in Data Science<br>
+<p>Noah Medvinsky · Applied Computing, Minor in Data Science<br>
 Faculty expert: Prof. Wooyoung Kim (bioinformatics, UW Bothell)</p>
 
 <div class="stats">
@@ -50,7 +50,7 @@ I trained the paper’s one-hot CNN five times. Every run landed on the publishe
 
 ## Step 2: My addition, testing against the motif scan
 
-The paper compares deep learning models with each other, but not with the motif scan most biologists actually use. So I added one. I scored every sequence against the protein’s known JASPAR motif and compared it with the one-hot CNN on **10 different proteins**, using bootstrap confidence intervals to check that the gaps were real.
+The paper compared deep learning models with each other, but not with the motif scan most biologists actually use. So I added one. I scored every sequence against the protein’s known JASPAR motif and compared it with the one-hot CNN on **10 different proteins**, using bootstrap confidence intervals to check that the gaps were real.
 
 <figure>
   <img src="{{ '/assets/img/pwm-vs-cnn.png' | relative_url }}" alt="Dot plot of test AUROC for 10 transcription factors. The one-hot CNN is higher than the PWM motif scan for every protein. The gap is small for ATF2 and CTCF and large for BACH1, where the motif scan is below random guessing.">

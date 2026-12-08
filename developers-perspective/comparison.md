@@ -44,7 +44,7 @@ AUROC measures how often a randomly chosen bound sequence gets a higher score th
 <div class="pair">
   <figure>
     <img src="{{ img }}pwm-vs-cnn-week4.png" alt="Week 4 version of the PWM vs. CNN chart, with Arid3 and BACH1 CNN results still marked as training.">
-    <figcaption>Week 4: two CNNs still training.</figcaption>
+    <figcaption>Week 4 version, while two of the CNNs were still training.</figcaption>
   </figure>
   <figure>
     <img src="{{ img }}results-two-methods.png" alt="Poster bar chart of test AUROC for CTCF and BACH1. CTCF: PWM 0.94, one-hot CNN 0.99. BACH1: PWM 0.42, below the coin-flip line at 0.5, and one-hot CNN 0.81.">

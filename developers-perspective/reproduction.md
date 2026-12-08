@@ -41,7 +41,7 @@ The authors used TensorFlow 2.12 and Keras 2 on Python 3.9, which does not insta
 <span class="when">Week 6</span>
 ### Which AUROC to report
 
-The authors measure AUROC with Keras's built-in metric, which estimates the curve from 200 thresholds. scikit-learn computes it exactly. For the one-hot CNN on CTCF, the two give 0.9886 and 0.9890.
+The authors measured AUROC with Keras's built-in metric, which estimates the curve from 200 thresholds. scikit-learn computes it exactly. For the one-hot CNN on CTCF, the two give 0.9886 and 0.9890.
 
 I report both and use each for one job: the Keras number when comparing with the paper, so the methods match, and the exact number when comparing the CNN with the motif scan. Catching that difference early saved me from claiming my model beat the paper when the gap was really a measurement artifact.
 

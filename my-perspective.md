@@ -23,11 +23,13 @@ Dropping the dashboard felt like giving something up. In practice, it was the mo
 
 I learned that I tend to start too big and decide the details later. I now know to start from a clear question and a source I can check against, and to treat a smaller, well-defined project as more valuable than a broader one with weak foundations.
 
-## When the hard part isn't the science
+## It was harder than I thought
 
 I expected the hard part of the project to be the machine learning. Instead, it was everything around it. The data download kept failing, and one corrupted file cost me time before I learned to verify a checksum. Long training runs died whenever my terminal session closed. The authors' code needed an old version of TensorFlow that wouldn't install on current Python.
 
 None of these problems were interesting, but each one could have stopped the project. I got better at solving them by testing assumptions cheaply before committing to them. My plan said training needed a Google Colab GPU. Before setting that up, I ran a small test on my laptop and found it was fast enough on its own, which saved me a whole layer of setup.
+
+Some problems didn't show up until the end. When my capstone reviewer went through my code and results, he found numbers that were computed correctly but would still mislead a reader. My total training time looked like 18 hours, but two runs had kept counting while my laptop was asleep; the real figure was about 5. My error-analysis script still compared the motif scan with a model I had dropped, so nobody could reproduce the numbers on my poster from my code. Fixing those took longer than writing the original code.
 
 What I learned about myself is that I'm more patient with frustrating problems than I thought, as long as I break them into small checks. If I did this project again, I would set up the unglamorous infrastructure, like resumable downloads and background processes, on day one instead of after it broke.
 
@@ -41,7 +43,7 @@ I learned that I'd rather be careful than impressive. A result I can defend is w
 
 ## From running experiments to telling a story
 
-Once the experiments were done, I assumed the poster would be the easy part. It wasn't. At stand-up 3, I showed charts that supported my conclusion, and the feedback was that bar charts were the easiest to follow. When I met with my expert about the poster, she pushed further: the poster needed a clear story, it needed to explain the background in plain words, and it needed to state why I chose this paper and this method.
+Once the experiments were done, I assumed the poster would be the easy part. It wasn't. At my week 6 stand-up meeting, I showed charts that supported my conclusion, and the feedback was that bar charts were the easiest to follow. When I met with my expert about the poster, she pushed further: the poster needed a clear story, it needed to explain the background in plain words, and it needed to state why I chose this paper and this method.
 
 Rebuilding my figures taught me that the accurate chart isn't always the clear one. My first error-analysis figure was a scatter plot of 17,453 sequences; the version on the poster is two bars. Writing the story section forced me to explain DNA, motifs, and binding in a way someone outside bioinformatics could follow, which showed me which parts I understood well and which parts I had only memorized.
 

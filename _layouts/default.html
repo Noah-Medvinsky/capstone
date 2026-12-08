@@ -28,7 +28,7 @@
           <li class="nav-item{% if item.children %} has-sub{% endif %}{% if active %} is-active{% endif %}">
             <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
             {%- if item.children %}
-            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show {{ item.title }} themes"><span aria-hidden="true"></span></button>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show {{ item.title }} pages"><span aria-hidden="true"></span></button>
             <ul class="sub-list">
               {%- for child in item.children %}
               <li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}><span class="num">{{ forloop.index }}</span>{{ child.title }}</a></li>
@@ -52,7 +52,7 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="{{ dev.url | relative_url }}">Developer’s Perspective</a>
       <span aria-hidden="true">›</span>
-      <span>Theme {{ idx | plus: 1 }} of {{ total }}</span>
+      <span>Page {{ idx | plus: 1 }} of {{ total }}</span>
     </nav>
     {%- endif %}
 
@@ -61,14 +61,14 @@
     {%- if page.section == "dev" and page.url != "/developers-perspective/" -%}
       {%- assign prev_i = idx | minus: 1 -%}
       {%- assign next_i = idx | plus: 1 %}
-    <nav class="pager" aria-label="Developer’s Perspective themes">
+    <nav class="pager" aria-label="Developer’s Perspective pages">
       {%- if idx == 0 %}
       <a class="pager-prev" href="{{ dev.url | relative_url }}"><span>Back to</span>Developer’s Perspective</a>
       {%- else %}
-      <a class="pager-prev" href="{{ dev.children[prev_i].url | relative_url }}"><span>Previous theme</span>{{ dev.children[prev_i].title }}</a>
+      <a class="pager-prev" href="{{ dev.children[prev_i].url | relative_url }}"><span>Previous page</span>{{ dev.children[prev_i].title }}</a>
       {%- endif %}
       {%- if next_i < total %}
-      <a class="pager-next" href="{{ dev.children[next_i].url | relative_url }}"><span>Next theme</span>{{ dev.children[next_i].title }}</a>
+      <a class="pager-next" href="{{ dev.children[next_i].url | relative_url }}"><span>Next page</span>{{ dev.children[next_i].title }}</a>
       {%- endif %}
     </nav>
     {%- endif %}
